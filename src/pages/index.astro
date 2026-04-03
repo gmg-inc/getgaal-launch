@@ -1,0 +1,253 @@
+---
+
+---
+
+<html lang="fr">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="description" content="Gaal — Bientôt disponible. Inscrivez-vous pour être notifié." />
+		<title>Gaal — Coming Soon</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Adamina&family=Geist:wght@400;600&display=swap" rel="stylesheet" />
+	</head>
+	<body>
+		<main>
+			<div class="glow glow-top"></div>
+			<div class="glow glow-bottom"></div>
+
+			<h1 class="logo">Gaal</h1>
+
+			<div class="separator"></div>
+
+			<form id="waitlist-form" class="email-form">
+				<input
+					type="email"
+					name="email"
+					placeholder="your@email.com"
+					required
+					autocomplete="email"
+				/>
+				<button type="submit">
+					<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+					Notify Me
+				</button>
+			</form>
+
+			<p class="form-message" id="form-message"></p>
+		</main>
+
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+
+			html, body {
+				height: 100%;
+			}
+
+			body {
+				background: #050A06;
+				color: #fff;
+				font-family: 'Geist', sans-serif;
+				overflow: hidden;
+			}
+
+			main {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				min-height: 100vh;
+				position: relative;
+				gap: 48px;
+				padding: 24px;
+			}
+
+			/* Mesh gradient background */
+			main::before {
+				content: '';
+				position: absolute;
+				inset: 0;
+				background:
+					radial-gradient(ellipse at 50% 42%, #1A3322 0%, transparent 50%),
+					radial-gradient(ellipse at 30% 30%, #0A1A0D 0%, transparent 50%),
+					radial-gradient(ellipse at 70% 70%, #0A1A0D 0%, transparent 50%),
+					#050A06;
+				z-index: 0;
+			}
+
+			/* Green glows */
+			.glow {
+				position: absolute !important;
+				border-radius: 50%;
+				z-index: 0 !important;
+				pointer-events: none;
+			}
+
+			.logo, .separator, .email-form, .form-message {
+				position: relative;
+				z-index: 1;
+			}
+
+			.glow-top {
+				width: min(1000px, 70vw);
+				height: 700px;
+				top: 80px;
+				left: 50%;
+				transform: translateX(-35%);
+				background: radial-gradient(ellipse, rgba(45, 107, 63, 0.25) 0%, rgba(26, 58, 34, 0.16) 35%, transparent 80%);
+			}
+
+			.glow-bottom {
+				width: 600px;
+				height: 120px;
+				bottom: 20%;
+				left: 50%;
+				transform: translateX(-50%);
+				background: radial-gradient(ellipse, rgba(45, 107, 63, 0.15) 0%, transparent 100%);
+			}
+
+			.logo {
+				font-family: 'Adamina', serif;
+				font-size: clamp(64px, 10vw, 140px);
+				font-weight: 600;
+				letter-spacing: 24px;
+				color: #fff;
+				text-align: center;
+			}
+
+			.separator {
+				width: 48px;
+				height: 1px;
+				background: rgba(255, 255, 255, 0.08);
+			}
+
+			.email-form {
+				display: flex;
+				border-radius: 12px;
+				overflow: hidden;
+				background: rgba(255, 255, 255, 0.15);
+				border: 1px solid rgba(255, 255, 255, 0.19);
+				backdrop-filter: blur(20px);
+				-webkit-backdrop-filter: blur(20px);
+			}
+
+			.email-form input {
+				background: none;
+				border: none;
+				outline: none;
+				color: #fff;
+				font-family: 'Geist', sans-serif;
+				font-size: 16px;
+				padding: 18px 24px;
+				width: 280px;
+				max-width: 50vw;
+			}
+
+			.email-form input::placeholder {
+				color: rgba(255, 255, 255, 0.38);
+			}
+
+			.email-form button {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				padding: 18px 32px;
+				background: #fff;
+				color: #0A0F0A;
+				border: none;
+				font-family: 'Geist', sans-serif;
+				font-size: 16px;
+				font-weight: 600;
+				cursor: pointer;
+				transition: background 0.2s;
+				white-space: nowrap;
+			}
+
+			.email-form button:hover {
+				background: #e5e5e5;
+			}
+
+			.email-form button:disabled {
+				opacity: 0.7;
+				cursor: not-allowed;
+			}
+
+			.form-message {
+				font-size: 14px;
+				min-height: 20px;
+				text-align: center;
+			}
+
+			.form-message.success {
+				color: #4ade80;
+			}
+
+			.form-message.error {
+				color: #f87171;
+			}
+
+			@media (max-width: 520px) {
+				.email-form {
+					flex-direction: column;
+					width: 100%;
+					max-width: 360px;
+				}
+
+				.email-form input {
+					width: 100%;
+					max-width: none;
+				}
+
+				.email-form button {
+					justify-content: center;
+				}
+			}
+		</style>
+
+		<script>
+			const form = document.getElementById('waitlist-form') as HTMLFormElement;
+			const message = document.getElementById('form-message')!;
+
+			form.addEventListener('submit', async (e) => {
+				e.preventDefault();
+				const email = new FormData(form).get('email') as string;
+				const button = form.querySelector('button')!;
+
+				button.disabled = true;
+				message.textContent = '';
+				message.className = 'form-message';
+
+				try {
+					const res = await fetch('https://app.loops.so/api/newsletter-form/cmnj7yhlu05vi0ix3bvuh8bqb', {
+						method: 'POST',
+						headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+						body: `email=${encodeURIComponent(email)}&mailingLists=${encodeURIComponent('cmnja7mmw0h4g0iyl20c6cvqj')}`,
+					});
+
+					const data = await res.json();
+
+					if (data.success) {
+						message.textContent = 'You\'re on the list! We\'ll notify you.';
+						message.className = 'form-message success';
+						form.reset();
+					} else {
+						message.textContent = data.message || 'Something went wrong. Please try again.';
+						message.className = 'form-message error';
+					}
+				} catch {
+					message.textContent = 'Something went wrong. Please try again.';
+					message.className = 'form-message error';
+				} finally {
+					button.disabled = false;
+				}
+			});
+		</script>
+	</body>
+</html>

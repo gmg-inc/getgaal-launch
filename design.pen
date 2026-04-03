@@ -1,0 +1,254 @@
+{
+  "version": "2.10",
+  "children": [
+    {
+      "type": "frame",
+      "id": "5HAYi",
+      "x": 882.7587567309674,
+      "y": 427.12983693679826,
+      "name": "Coming Soon",
+      "clip": true,
+      "width": 1440,
+      "height": 900,
+      "fill": {
+        "type": "mesh_gradient",
+        "enabled": true,
+        "columns": 3,
+        "rows": 3,
+        "colors": [
+          "#050A06",
+          "#0A1A0D",
+          "#050A06",
+          "#081208",
+          "#1A3322",
+          "#081208",
+          "#050A06",
+          "#0A1A0D",
+          "#050A06"
+        ],
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0.5,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0.5
+          ],
+          {
+            "position": [
+              0.5,
+              0.42
+            ],
+            "leftHandle": [
+              -0.15,
+              0
+            ],
+            "rightHandle": [
+              0.15,
+              0
+            ],
+            "topHandle": [
+              0,
+              -0.15
+            ],
+            "bottomHandle": [
+              0,
+              0.15
+            ]
+          },
+          [
+            1,
+            0.5
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0.5,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "layout": "vertical",
+      "gap": 48,
+      "justifyContent": "center",
+      "alignItems": "center",
+      "children": [
+        {
+          "type": "ellipse",
+          "id": "R5JO2",
+          "layoutPosition": "absolute",
+          "x": 220,
+          "y": 80,
+          "name": "glow",
+          "fill": {
+            "type": "gradient",
+            "gradientType": "radial",
+            "enabled": true,
+            "rotation": 0,
+            "size": {
+              "width": 1,
+              "height": 1
+            },
+            "colors": [
+              {
+                "color": "#2D6B3F40",
+                "position": 0
+              },
+              {
+                "color": "#1A3A2228",
+                "position": 0.35
+              },
+              {
+                "color": "#0A0F0A00",
+                "position": 0.8
+              }
+            ]
+          },
+          "width": 1000,
+          "height": 700
+        },
+        {
+          "type": "text",
+          "id": "IrQ3Y",
+          "name": "name",
+          "fill": "#FFFFFF",
+          "content": "Gaal",
+          "fontFamily": "Adamina",
+          "fontSize": 140,
+          "fontWeight": "600",
+          "letterSpacing": 24
+        },
+        {
+          "type": "rectangle",
+          "id": "USuJo",
+          "name": "sep",
+          "fill": "#FFFFFF15",
+          "width": 48,
+          "height": 1
+        },
+        {
+          "type": "ellipse",
+          "id": "gLb0S",
+          "layoutPosition": "absolute",
+          "x": 420,
+          "y": 520,
+          "name": "glow2",
+          "fill": {
+            "type": "gradient",
+            "gradientType": "radial",
+            "enabled": true,
+            "rotation": 0,
+            "size": {
+              "width": 1,
+              "height": 1
+            },
+            "colors": [
+              {
+                "color": "#2D6B3F25",
+                "position": 0
+              },
+              {
+                "color": "#2D6B3F00",
+                "position": 1
+              }
+            ]
+          },
+          "width": 600,
+          "height": 120
+        },
+        {
+          "type": "frame",
+          "id": "npUkp",
+          "name": "email-form",
+          "clip": true,
+          "fill": "#ffffff26",
+          "cornerRadius": 12,
+          "stroke": {
+            "align": "inside",
+            "thickness": 1,
+            "fill": "#FFFFFF30"
+          },
+          "effect": {
+            "type": "background_blur",
+            "radius": 20
+          },
+          "children": [
+            {
+              "type": "frame",
+              "id": "is1Tf",
+              "name": "input",
+              "width": 360,
+              "padding": [
+                18,
+                24
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "7REjD",
+                  "name": "inputT",
+                  "fill": "#FFFFFF60",
+                  "content": "your@email.com",
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Wf6UA",
+              "name": "btn",
+              "fill": "#FFFFFF",
+              "gap": 8,
+              "padding": [
+                18,
+                32
+              ],
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon_font",
+                  "id": "Xgrtf",
+                  "name": "btnIcon",
+                  "width": 16,
+                  "height": 16,
+                  "iconFontName": "arrow-right",
+                  "iconFontFamily": "lucide",
+                  "fill": "#0A0F0A"
+                },
+                {
+                  "type": "text",
+                  "id": "MDH6U",
+                  "name": "btnT",
+                  "fill": "#0A0F0A",
+                  "content": "Notify Me",
+                  "fontFamily": "Geist",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

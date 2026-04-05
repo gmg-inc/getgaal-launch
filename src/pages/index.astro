@@ -12,16 +12,13 @@
 		<title>Gaal — Coming Soon</title>
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css2?family=Adamina&family=Geist:wght@400;600&display=swap" rel="stylesheet" />
+		<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&display=swap" rel="stylesheet" />
 	</head>
 	<body>
+		<canvas id="constellation" aria-hidden="true"></canvas>
+
 		<main>
-			<div class="glow glow-top"></div>
-			<div class="glow glow-bottom"></div>
-
-			<h1 class="logo">Gaal</h1>
-
-			<div class="separator"></div>
+			<img class="logo" src="/gaal-logo.svg" alt="Gaal" width="95" height="188" loading="eager" />
 
 			<form id="waitlist-form" class="email-form">
 				<input
@@ -40,6 +37,8 @@
 			<p class="form-message" id="form-message"></p>
 		</main>
 
+		<img class="typo" src="/gaal-typo.svg" alt="gaal" width="129" height="82" />
+
 		<style>
 			* {
 				margin: 0;
@@ -52,10 +51,19 @@
 			}
 
 			body {
-				background: #050A06;
+				background: #000;
 				color: #fff;
 				font-family: 'Geist', sans-serif;
 				overflow: hidden;
+			}
+
+			#constellation {
+				position: fixed;
+				inset: 0;
+				width: 100%;
+				height: 100%;
+				z-index: 0;
+				display: block;
 			}
 
 			main {
@@ -67,75 +75,37 @@
 				position: relative;
 				gap: 48px;
 				padding: 24px;
-			}
-
-			/* Mesh gradient background */
-			main::before {
-				content: '';
-				position: absolute;
-				inset: 0;
-				background:
-					radial-gradient(ellipse at 50% 42%, #1A3322 0%, transparent 50%),
-					radial-gradient(ellipse at 30% 30%, #0A1A0D 0%, transparent 50%),
-					radial-gradient(ellipse at 70% 70%, #0A1A0D 0%, transparent 50%),
-					#050A06;
-				z-index: 0;
-			}
-
-			/* Green glows */
-			.glow {
-				position: absolute !important;
-				border-radius: 50%;
-				z-index: 0 !important;
-				pointer-events: none;
-			}
-
-			.logo, .separator, .email-form, .form-message {
-				position: relative;
 				z-index: 1;
 			}
 
-			.glow-top {
-				width: min(1000px, 70vw);
-				height: 700px;
-				top: 80px;
-				left: 50%;
-				transform: translateX(-35%);
-				background: radial-gradient(ellipse, rgba(45, 107, 63, 0.25) 0%, rgba(26, 58, 34, 0.16) 35%, transparent 80%);
+			.logo {
+				width: clamp(90px, 12vw, 160px);
+				height: auto;
+				filter: brightness(0) invert(1);
+				user-select: none;
+				-webkit-user-drag: none;
 			}
 
-			.glow-bottom {
-				width: 600px;
-				height: 120px;
-				bottom: 20%;
+			.typo {
+				position: fixed;
+				bottom: 32px;
 				left: 50%;
 				transform: translateX(-50%);
-				background: radial-gradient(ellipse, rgba(45, 107, 63, 0.15) 0%, transparent 100%);
-			}
-
-			.logo {
-				font-family: 'Adamina', serif;
-				font-size: clamp(64px, 10vw, 140px);
-				font-weight: 600;
-				letter-spacing: 24px;
-				color: #fff;
-				text-align: center;
-			}
-
-			.separator {
-				width: 48px;
-				height: 1px;
-				background: rgba(255, 255, 255, 0.08);
+				width: clamp(80px, 9vw, 110px);
+				height: auto;
+				filter: brightness(0) invert(1);
+				z-index: 1;
+				user-select: none;
+				-webkit-user-drag: none;
+				pointer-events: none;
 			}
 
 			.email-form {
 				display: flex;
 				border-radius: 12px;
 				overflow: hidden;
-				background: rgba(255, 255, 255, 0.15);
-				border: 1px solid rgba(255, 255, 255, 0.19);
-				backdrop-filter: blur(20px);
-				-webkit-backdrop-filter: blur(20px);
+				background: rgba(255, 255, 255, 0.06);
+				border: 1px solid rgba(255, 255, 255, 0.15);
 			}
 
 			.email-form input {
@@ -160,7 +130,7 @@
 				gap: 8px;
 				padding: 18px 32px;
 				background: #fff;
-				color: #0A0F0A;
+				color: #000;
 				border: none;
 				font-family: 'Geist', sans-serif;
 				font-size: 16px;
@@ -186,7 +156,7 @@
 			}
 
 			.form-message.success {
-				color: #4ade80;
+				color: #fff;
 			}
 
 			.form-message.error {
@@ -208,8 +178,134 @@
 				.email-form button {
 					justify-content: center;
 				}
+
+				.typo {
+					bottom: 20px;
+				}
 			}
 		</style>
+
+		<script>
+			// Constellation background — canvas animation of floating nodes
+			// connected by distance-based lines, with mouse repulsion.
+			const canvas = document.getElementById('constellation') as HTMLCanvasElement;
+			const ctx = canvas.getContext('2d')!;
+
+			let width = 0;
+			let height = 0;
+			let dpr = Math.min(window.devicePixelRatio || 1, 2);
+			const mouse: { x: number | null; y: number | null } = { x: null, y: null };
+
+			type Node = { x: number; y: number; vx: number; vy: number };
+			let nodes: Node[] = [];
+
+			const MAX_DISTANCE = 140;
+			const MOUSE_RADIUS = 150;
+
+			function nodeCount() {
+				const area = window.innerWidth * window.innerHeight;
+				return Math.min(120, Math.max(40, Math.floor(area / 14000)));
+			}
+
+			function resize() {
+				dpr = Math.min(window.devicePixelRatio || 1, 2);
+				width = window.innerWidth;
+				height = window.innerHeight;
+				canvas.width = Math.floor(width * dpr);
+				canvas.height = Math.floor(height * dpr);
+				canvas.style.width = width + 'px';
+				canvas.style.height = height + 'px';
+				ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+			}
+
+			function init() {
+				resize();
+				const count = nodeCount();
+				nodes = [];
+				for (let i = 0; i < count; i++) {
+					nodes.push({
+						x: Math.random() * width,
+						y: Math.random() * height,
+						vx: (Math.random() - 0.5) * 0.3,
+						vy: (Math.random() - 0.5) * 0.3,
+					});
+				}
+			}
+
+			function animate() {
+				ctx.clearRect(0, 0, width, height);
+
+				for (const node of nodes) {
+					if (mouse.x !== null && mouse.y !== null) {
+						const dx = node.x - mouse.x;
+						const dy = node.y - mouse.y;
+						const dist = Math.sqrt(dx * dx + dy * dy);
+						if (dist < MOUSE_RADIUS && dist > 0) {
+							const force = (MOUSE_RADIUS - dist) / MOUSE_RADIUS;
+							node.x += (dx / dist) * force * 1.5;
+							node.y += (dy / dist) * force * 1.5;
+						}
+					}
+
+					node.x += node.vx;
+					node.y += node.vy;
+
+					if (node.x < -10) node.x = width + 10;
+					if (node.x > width + 10) node.x = -10;
+					if (node.y < -10) node.y = height + 10;
+					if (node.y > height + 10) node.y = -10;
+				}
+
+				for (let i = 0; i < nodes.length; i++) {
+					for (let j = i + 1; j < nodes.length; j++) {
+						const dx = nodes[i].x - nodes[j].x;
+						const dy = nodes[i].y - nodes[j].y;
+						const dist = Math.sqrt(dx * dx + dy * dy);
+						if (dist < MAX_DISTANCE) {
+							const opacity = (1 - dist / MAX_DISTANCE) * 0.25;
+							ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
+							ctx.lineWidth = 0.6;
+							ctx.beginPath();
+							ctx.moveTo(nodes[i].x, nodes[i].y);
+							ctx.lineTo(nodes[j].x, nodes[j].y);
+							ctx.stroke();
+						}
+					}
+				}
+
+				for (const node of nodes) {
+					ctx.beginPath();
+					ctx.arc(node.x, node.y, 1.6, 0, Math.PI * 2);
+					ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+					ctx.fill();
+				}
+
+				requestAnimationFrame(animate);
+			}
+
+			window.addEventListener('resize', init);
+			window.addEventListener('mousemove', (e) => {
+				mouse.x = e.clientX;
+				mouse.y = e.clientY;
+			});
+			window.addEventListener('mouseleave', () => {
+				mouse.x = null;
+				mouse.y = null;
+			});
+			window.addEventListener('touchmove', (e) => {
+				if (e.touches[0]) {
+					mouse.x = e.touches[0].clientX;
+					mouse.y = e.touches[0].clientY;
+				}
+			}, { passive: true });
+			window.addEventListener('touchend', () => {
+				mouse.x = null;
+				mouse.y = null;
+			});
+
+			init();
+			animate();
+		</script>
 
 		<script>
 			const form = document.getElementById('waitlist-form') as HTMLFormElement;
